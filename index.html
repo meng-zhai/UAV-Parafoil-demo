@@ -7,8 +7,8 @@
     <meta name="description" content="Model-Parafoil_8DOF 仿真结果三维回放与飞行数据演示。" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <title>翼伞 8DOF · 仿真任务回放</title>
-    <script type="module" crossorigin src="./assets/index--hyJRNqn.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BPAxEOzS.css">
+    <script type="module" crossorigin src="./assets/index-DX2jMxjC.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-VRgDADCi.css">
   </head>
   <body>
     <div id="app">
@@ -88,12 +88,22 @@
           <section class="control-card decision-card" aria-label="可达集与候选区决策">
             <div class="section-title"><span>LANDING DECISION</span></div>
             <div class="decision-summary"><b id="decision-lock">未记录</b><small id="reach-status">未记录可达集</small></div>
+            <div id="probability-panel" hidden>
+              <label>概率显示 <select id="probability-view" aria-label="概率显示"><option value="gridProbability">蒙特卡洛估计</option><option value="gridLower">置信下界</option><option value="gridUpper">置信上界</option></select></label>
+              <div class="probability-scale" aria-label="概率色阶0%至100%"></div><div class="probability-ticks"><span>0%</span><span>50%</span><span>100%</span></div>
+              <small id="probability-info" class="probability-meta"></small>
+              <small id="probability-candidate"></small>
+              <small id="mean-wind-legend" hidden>红色虚线：Mean-wind boundary（仅当前）</small>
+            </div>
             <div id="decision-detail" class="decision-stats">
               <div class="decision-selection-row"><b id="decision-selected">当前候选 未记录</b><span class="decision-separator" aria-hidden="true">·</span><span id="decision-attempt-count">替代候选尝试 —</span></div>
               <span id="decision-screen-count">外包络排除 — / 准入 —</span>
               <span id="decision-lock-height">锁定门限 — m</span>
             </div>
-            <button id="next-decision-btn" class="option-button">下一次决策 / 可达集更新</button>
+            <div class="decision-navigation">
+              <button id="previous-decision-btn" class="option-button"><span>上一次</span><span>决策/可达集更新</span></button>
+              <button id="next-decision-btn" class="option-button"><span>下一次</span><span>决策/可达集更新</span></button>
+            </div>
           </section>
           <section class="control-card">
             <div class="section-title"><span>CONTROL INPUT</span><b>刹车偏转</b></div>
@@ -126,7 +136,7 @@
           <label>相机<select id="camera-select" aria-label="相机模式"><option value="free">自由观察</option><option value="canopy" selected>跟随伞翼</option><option value="payload">跟随载荷</option><option value="landing">着陆区固定</option><option value="top">俯视轨迹</option><option value="side">侧视下降</option></select></label>
           <label>演示地图<select id="demo-select" aria-label="演示地图"><option value="synthetic" selected>合成地图</option><option value="polyu">PolyU地图</option></select></label>
           <button id="reset-view-btn" class="option-button" title="恢复当前相机模式的默认视角">视角复位</button>
-          <button id="layers-btn" class="option-button">图层</button>
+          <button id="layers-btn" class="option-button" aria-controls="layers-menu" aria-expanded="false">图层</button>
           <button id="load-btn" class="option-button" title="直接载入 simOut.mat 或回放 JSON">载入 MAT/JSON</button>
           <input id="file-input" type="file" accept=".mat,.json,application/json,application/x-matlab-data" hidden />
         </div>
