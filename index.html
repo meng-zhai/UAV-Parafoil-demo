@@ -7,8 +7,8 @@
     <meta name="description" content="Model-Parafoil_8DOF 仿真结果三维回放与飞行数据演示。" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <title>翼伞 8DOF · 仿真任务回放</title>
-    <script type="module" crossorigin src="./assets/index-Ls7BbEca.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DyyGB_1B.css">
+    <script type="module" crossorigin src="./assets/index-CLnN_sQc.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DXHxY0t9.css">
   </head>
   <body>
     <div id="app">
@@ -55,13 +55,25 @@
             <small>航向</small><b id="heading-value">000°</b>
           </div>
           <div class="camera-hint">左键旋转 · 滚轮缩放 · 中键平移</div>
-          <div id="campus-tools" hidden>
-            <div role="group" aria-label="校园地图样式">
-              <button id="campus-detail" aria-pressed="true" title="地政总署带纹理建筑与航拍底图">三维实景</button>
-              <button id="campus-simple" aria-pressed="false" title="原始仿真简模与道路">仿真简模</button>
+          <div id="site-tools" hidden>
+            <div id="synthetic-tools" role="group" aria-label="合成地图画质" hidden>
+              <button id="synthetic-detail" aria-pressed="true">高清写实</button>
+              <button id="synthetic-simple" aria-pressed="false">仿真建模</button>
             </div>
-            <button id="campus-view" title="切至自由观察并俯瞰校园">校园全景</button>
-            <button id="campus-labels" aria-pressed="false">楼号</button>
+            <div id="campus-tools" role="group" aria-label="PolyU 地图画质" hidden>
+              <button id="campus-detail" aria-pressed="true" title="校园实景、屋顶细节和写实伞翼">高清写实</button>
+              <button id="campus-simple" aria-pressed="false" title="原始仿真建筑与道路">仿真建模</button>
+            </div>
+            <select id="shot-select" aria-label="样片机位" title="暂停并跳到对应的回放时刻，暂时隐藏分析标注">
+              <option value="" disabled selected>样片机位</option>
+              <option value="0">高空全景</option>
+              <option value="1">伞翼跟随</option>
+              <option value="2">低空进近</option>
+              <option value="3">贴地着陆</option>
+            </select>
+            <button id="clean-view" aria-pressed="false" title="临时隐藏轨迹与分析图层，保留图层设置">纯净画面</button>
+            <button id="campus-labels" title="单独显示或隐藏楼号" aria-pressed="false" hidden>楼号</button>
+            <span id="synthetic-status" role="status"></span>
             <span id="campus-status" role="status"></span>
           </div>
           <div id="map-attribution" class="map-attribution" hidden>
@@ -145,7 +157,7 @@
         </div>
         <div class="playback-options">
           <label>速度<select id="speed-select" aria-label="播放速度"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="5">5×</option><option value="10">10×</option></select></label>
-          <label>相机<select id="camera-select" aria-label="相机模式"><option value="free">自由观察</option><option value="canopy" selected>跟随伞翼</option><option value="payload">跟随载荷</option><option value="landing">着陆区固定</option><option value="top">俯视轨迹</option><option value="side">侧视下降</option></select></label>
+          <label>相机<select id="camera-select" aria-label="相机模式"><option value="tracking" hidden>写实跟拍</option><option value="panorama" hidden>高空全景</option><option value="free">自由观察</option><option value="canopy" selected>跟随伞翼</option><option value="payload">跟随载荷</option><option value="landing">着陆区固定</option><option value="top">俯视轨迹</option><option value="side">侧视下降</option></select></label>
           <label>演示地图<select id="demo-select" aria-label="演示地图"><option value="synthetic" selected>合成地图</option><option value="polyu">PolyU地图</option></select></label>
           <button id="reset-view-btn" class="option-button" title="恢复当前相机模式的默认视角">视角复位</button>
           <button id="layers-btn" class="option-button" aria-controls="layers-menu" aria-expanded="false">图层</button>
